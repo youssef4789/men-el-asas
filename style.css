@@ -34,7 +34,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .btn.line:hover{background:var(--ink);color:#fff}
 .btn.urgent{background:var(--drain);border-color:var(--drain)}
 .btn.urgent:hover{background:#9f400a;border-color:#9f400a}
-.hero .only{margin-top:20px;color:var(--ink);font-weight:600}
 .urgent-band{background:var(--drain);color:#fff;padding-block:36px}
 .urgent-band p{margin-top:8px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-block:18px}
