@@ -45,10 +45,18 @@ if (S.email) { $("#mail").href = "mailto:" + S.email; $("#mail").textContent = S
 const digits = String(S.phone || "").replace(/\D/g, "").replace(/^00/, "");
 const intl = digits.startsWith("0") ? "20" + digits.slice(1) : digits;
 const wa = text => "https://wa.me/" + intl + "?text=" + encodeURIComponent(text);
+const toIntl = n => { const d = String(n).replace(/\D/g, ""); return d.startsWith("0") ? "20" + d.slice(1) : d; };
+const urgent = S.urgent || [];
+urgent.forEach(n => {
+  const li = el("li"), a = el("a", "", n); a.href = "tel:+" + toIntl(n); a.dir = "ltr";
+  a.setAttribute("aria-label", t("اتصل على ","Call ") + n);
+  li.append(a); $("#nums").append(li);
+});
+if (!urgent.length) { $("#urgent").hidden = true; all('[href="#urgent"]').forEach(a => a.hidden = true); }
 const noPhone = t("رقم الموبايل لسه ما اتضافش في ملف settings.js","The phone number has not been added to settings.js yet.");
 all("[data-wa]").forEach(a => a.href = intl ? wa(t("السلام عليكم، محتاج أسأل عن شغل عندي.","Hello, I'd like to ask about a job.")) : "#order");
-all("[data-urgent]").forEach(a => a.href = intl ? wa(t("السلام عليكم، عندي تسريب مياه مستعجل. هبعتلكم المكان وصورة للتسريب.","Hello, I have an urgent water leak (تسريب مياه مستعجل). I will send my location and a photo of the leak.")) : "#order");
-if (!intl) all("[data-wa],[data-urgent]").forEach(a => a.addEventListener("click", () => $("#note").textContent = noPhone));
+all("[data-leak]").forEach(a => a.href = intl ? wa(t("السلام عليكم، عندي تسريب مياه مستعجل. هبعتلكم المكان وصورة للتسريب.","Hello, I have an urgent water leak (تسريب مياه مستعجل). I will send my location and a photo of the leak.")) : "#order");
+if (!intl) all("[data-wa],[data-leak]").forEach(a => a.addEventListener("click", () => $("#note").textContent = noPhone));
 
 services.forEach(([ar, arText, enTitle, enText], i) => {
   const title = t(ar, enTitle), li = el("li"); li.id = "s" + (i + 1);

@@ -9,6 +9,10 @@ window.SITE = {
   city_en: "New Valley Governorate",   // City in English, e.g. "Tanta"
 
   phone: "01004313293",     // رقم الموبايل والواتساب، مثال: "01000000000"
+
+  // أرقام الاتصال للحالات المستعجلة بس. Numbers customers may call, for urgent cases only.
+  urgent: ["01018632004", "01067397763", "01148620815", "01014033285"],
+
   email: "",   // الإيميل (اختياري)
 
   areas: "الخارجة والداخلة وباريس",     // المناطق اللي بيخدمها (اختياري)
