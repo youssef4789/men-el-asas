@@ -19,8 +19,11 @@ const services = [
   ["شبكات الري","تركيب شبكات ري للحدائق والأراضي الزراعية.",
    "Irrigation systems","Irrigation networks for gardens and farmland."],
   ["تخريم بالكور","فتحات دائرية في الخرسانة والحوائط لمواسير التكييف وأنظمة الحريق.",
-   "Core drilling","Clean round openings in concrete and walls for air conditioning pipes and fire systems."]
+   "Core drilling","Clean round openings in concrete and walls for air conditioning pipes and fire systems."],
+  ["شغل تاني","محتاج شغل بناء أو صيانة أو عمالة مش مكتوب هنا؟ اكتب التفاصيل، ونرد عليك لو نقدر ننفذه.",
+   "Other work","Need a building, repair or labour job that isn't listed? Describe it and we'll tell you if we can do it."]
 ];
+const other = services.length - 1;   // "Other work" must stay last: it has no number on the drawing
 
 
 const val = k => (en && S[k + "_en"]) || (en && k !== "phone" ? "" : S[k]) || "";
@@ -52,8 +55,8 @@ services.forEach(([ar, arText, enTitle, enText], i) => {
   const title = t(ar, enTitle), li = el("li"); li.id = "s" + (i + 1);
   const b = el("button", "pick", t("اطلب الخدمة دي","Request this")); b.type = "button";
   b.setAttribute("aria-label", t("اطلب الخدمة دي: ","Request this: ") + title);
-  b.onclick = () => { $("#c" + i).checked = true; $("#form").scrollIntoView(); $("#area").focus({ preventScroll: true }); };
-  li.append(el("span", "num", String(i + 1)), el("h3", "", title), el("p", "", t(arText, enText)), b);
+  b.onclick = () => { $("#c" + i).checked = true; $("#form").scrollIntoView(); $(i === other ? "#desc" : "#area").focus({ preventScroll: i !== other }); };
+  li.append(el("span", "num", i === other ? "+" : String(i + 1)), el("h3", "", title), el("p", "", t(arText, enText)), b);
   $("#list").append(li);
   const l = el("label"), c = el("input"); c.type = "checkbox"; c.id = "c" + i;
   c.value = en ? enTitle + " (" + ar + ")" : ar;   // Arabic name kept so the request is readable either way
@@ -85,6 +88,7 @@ $("#form").onsubmit = e => {
   const picked = [...all("#chips input:checked")].map(c => c.value);
   const area = $("#area").value.trim(), desc = $("#desc").value.trim();
   if (!picked.length && !desc) { $("#note").textContent = t("اختار خدمة أو اكتب تفاصيل الشغل الأول.","Choose a service or describe the job first."); return; }
+  if ($("#c" + other).checked && !desc) { $("#note").textContent = t("اكتب تفاصيل الشغل التاني اللي محتاجه.","Please describe the other work you need."); $("#desc").focus(); return; }
   if (!intl) { $("#note").textContent = noPhone; return; }
   const day = $("#day").value && new Date($("#day").value + "T12:00").toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
   const when = [day || t("أي يوم","Any day"), $("#time").value].join(t("، ",", "));
@@ -105,6 +109,6 @@ ld.textContent = JSON.stringify({
   address:{ "@type":"PostalAddress", addressRegion:val("city"), addressCountry:"EG" },
   areaServed:val("areas") || val("city"),
   hasOfferCatalog:{ "@type":"OfferCatalog", name:t("خدماتنا","Our services"),
-    itemListElement:services.map(x => ({ "@type":"Offer", itemOffered:{ "@type":"Service", name:t(x[0], x[2]), description:t(x[1], x[3]) } })) }
+    itemListElement:services.slice(0, other).map(x => ({ "@type":"Offer", itemOffered:{ "@type":"Service", name:t(x[0], x[2]), description:t(x[1], x[3]) } })) }
 });
 document.head.append(ld);
