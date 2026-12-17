@@ -48,8 +48,7 @@ const wa = text => "https://wa.me/" + intl + "?text=" + encodeURIComponent(text)
 const noPhone = t("رقم الموبايل لسه ما اتضافش في ملف settings.js","The phone number has not been added to settings.js yet.");
 all("[data-wa]").forEach(a => a.href = intl ? wa(t("السلام عليكم، محتاج أسأل عن شغل عندي.","Hello, I'd like to ask about a job.")) : "#order");
 all("[data-urgent]").forEach(a => a.href = intl ? wa(t("السلام عليكم، عندي تسريب مياه مستعجل. هبعتلكم المكان وصورة للتسريب.","Hello, I have an urgent water leak (تسريب مياه مستعجل). I will send my location and a photo of the leak.")) : "#order");
-all("[data-call]").forEach(a => a.href = intl ? "tel:+" + intl : "#order");
-if (!intl) all("[data-wa],[data-urgent],[data-call]").forEach(a => a.addEventListener("click", () => $("#note").textContent = noPhone));
+if (!intl) all("[data-wa],[data-urgent]").forEach(a => a.addEventListener("click", () => $("#note").textContent = noPhone));
 
 services.forEach(([ar, arText, enTitle, enText], i) => {
   const title = t(ar, enTitle), li = el("li"); li.id = "s" + (i + 1);
@@ -92,7 +91,7 @@ $("#form").onsubmit = e => {
   if (!intl) { $("#note").textContent = noPhone; return; }
   const day = $("#day").value && new Date($("#day").value + "T12:00").toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
   const when = [day || t("أي يوم","Any day"), $("#time").value].join(t("، ",", "));
-  $("#note").textContent = t("ابعت الرسالة من واتساب، واستنى ردنا بتأكيد الميعاد.","Send the message in WhatsApp, then wait for us to confirm the time.");
+  $("#note").textContent = t("ابعت الرسالة من واتساب، وإحنا هنتصل بيك أو نرد عليك لتأكيد الميعاد.","Send the message in WhatsApp, then wait. We will call you or reply to confirm the time.");
   location.href = wa([t("السلام عليكم، محتاج معاينة.","Hello, I'd like to request a visit."),
     picked.length && t("الخدمة: ","Service: ") + picked.join(t("، ",", ")),
     area && t("المكان: ","Location: ") + area, desc && t("التفاصيل: ","Details: ") + desc,
@@ -105,7 +104,7 @@ const ld = el("script"); ld.type = "application/ld+json";
 ld.textContent = JSON.stringify({
   "@context":"https://schema.org", "@type":"Plumber", "@id":site + "#business",
   name:val("name") || undefined, url:site + (en ? "en/" : ""), image:site + "images/share.png",
-  telephone:intl ? "+" + intl : undefined, email:S.email || undefined,
+  email:S.email || undefined,
   address:{ "@type":"PostalAddress", addressRegion:val("city"), addressCountry:"EG" },
   areaServed:val("areas") || val("city"),
   hasOfferCatalog:{ "@type":"OfferCatalog", name:t("خدماتنا","Our services"),
