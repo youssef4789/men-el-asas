@@ -6,14 +6,14 @@ const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
 const services = [
+  ["تكسير أرضيات وحوائط","تكسير البلاط والخرسانة والحوائط للتجديد أو لتمرير المواسير.",
+   "Floor and wall breaking","Breaking out tiles, concrete and walls for renovation or to run pipes."],
   ["السباكة","تأسيس وتشطيب السباكة، وتركيب وصيانة مواسير المياه والصرف والأدوات الصحية.",
    "Plumbing","New plumbing and finishing, plus installation and repair of water pipes, drains and bathroom fixtures."],
   ["عزل المياه","عزل الأسطح والحمامات والخزانات لمنع تسرب المياه والرطوبة.",
    "Waterproofing","Waterproofing for roofs, bathrooms and tanks to stop leaks and damp."],
   ["حفر خطوط مياه وصرف","حفر وتمديد خطوط المياه والصرف وتوصيلها بالبيت.",
    "Water and sewer lines","Digging and laying water and sewer lines, and connecting them to the house."],
-  ["تكسير أرضيات وحوائط","تكسير البلاط والخرسانة والحوائط للتجديد أو لتمرير المواسير.",
-   "Floor and wall breaking","Breaking out tiles, concrete and walls for renovation or to run pipes."],
   ["تزريع حديد وأعمدة خرسانة","تزريع أسياخ الحديد في الخرسانة وتنفيذ أعمدة خرسانة للبيوت.",
    "Rebar anchoring and concrete columns","Anchoring steel bars into existing concrete and building concrete columns for houses."],
   ["شبكات الري","تركيب شبكات ري للحدائق والأراضي الزراعية.",
@@ -77,7 +77,7 @@ photos.forEach(p => {
   f.append(im); if (text) f.append(el("figcaption", "", text)); $("#photos").append(f);
 });
 
-const art = ["plumbing","waterproofing","trenching","demolition","rebar","irrigation","core-drilling"];
+const art = ["demolition","plumbing","waterproofing","trenching","rebar","irrigation","core-drilling"];
 [6,0,1,2,3,4,5].forEach(i => {
   const f = el("figure"), im = el("img"), name = t(services[i][0], services[i][2]);
   im.src = root + "images/" + art[i] + ".svg"; im.alt = t("رسم توضيحي: ","Illustration: ") + name; im.loading = "lazy";
