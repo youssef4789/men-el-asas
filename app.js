@@ -72,9 +72,11 @@ services.forEach(([ar, arText, enTitle, enText], i) => {
 
 if (photos.length) $("#work").hidden = false;
 photos.forEach(p => {
-  const text = t(p.text, p.text_en), f = el("figure"), im = el("img");
-  im.src = root + p.src; im.alt = text || t("صورة من الشغل","Work photo"); im.loading = "lazy";
-  f.append(im); if (text) f.append(el("figcaption", "", text)); $("#photos").append(f);
+  const text = t(p.text, p.text_en), f = el("figure", p.wide ? "wide" : ""), m = el(p.video ? "video" : "img");
+  const label = text || t("صورة من الشغل","Work photo");
+  if (p.video) { m.src = root + p.video; m.poster = root + p.src; m.controls = m.playsInline = true; m.preload = "none"; m.setAttribute("aria-label", t("فيديو: ","Video: ") + label); }
+  else { m.loading = "lazy"; m.src = root + p.src; m.alt = label; }
+  f.append(m); if (text) f.append(el("figcaption", "", text)); $("#photos").append(f);
 });
 
 const art = ["demolition","plumbing","waterproofing","trenching","rebar","irrigation","core-drilling"];

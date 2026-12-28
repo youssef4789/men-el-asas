@@ -22,5 +22,17 @@ window.SITE = {
 
   // صور شغل حقيقي فقط. حط الصور في مجلد photos واكتبها هنا:
   // { src: "photos/1.jpg", text: "عزل سطح", text_en: "Roof waterproofing" },
-  photos: []
+  // للفيديو زوّد video، وخلي src صورة الغلاف. For a video add "video"; src is its cover picture.
+  // wide: true للصور العرضية. Use wide: true for landscape pictures.
+  photos: [
+    { src: "photos/roof-removed-1.jpg", wide: true, text: "تكسير سقف بيت بالكامل", text_en: "Full roof demolition" },
+    { src: "photos/roof-breaking-1-poster.jpg", video: "photos/roof-breaking-1.mp4", text: "تكسير خرسانة السقف", text_en: "Breaking out a concrete roof" },
+    { src: "photos/roof-breaking-2-poster.jpg", video: "photos/roof-breaking-2.mp4", text: "السقف أثناء التكسير", text_en: "The roof during demolition" },
+    { src: "photos/roof-removed-2.jpg", wide: true, text: "البيت بعد إزالة السقف", text_en: "The house with the roof removed" },
+    { src: "photos/roof-removed-poster.jpg", video: "photos/roof-removed.mp4", text: "بعد إزالة السقف", text_en: "After the roof came off" },
+    { src: "photos/bathroom-waterproofing-1.jpg", text: "عزل أرضية حمام", text_en: "Bathroom floor waterproofing" },
+    { src: "photos/floor-waterproofing-2.jpg", wide: true, text: "عزل أرضية حول ماسورة الصرف", text_en: "Waterproofing around a drain pipe" },
+    { src: "photos/floor-waterproofing-1.jpg", text: "عزل أرضية وأسفل الحوائط", text_en: "Waterproofing a floor and wall bases" },
+    { src: "photos/bathroom-waterproofing-poster.jpg", video: "photos/bathroom-waterproofing.mp4", text: "عزل حمام", text_en: "Bathroom waterproofing" }
+  ]
 };
