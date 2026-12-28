@@ -87,7 +87,7 @@ const art = ["demolition","plumbing","waterproofing","trenching","rebar","irriga
   f.append(im, el("figcaption", "", name)); $("#art").append(f);
 });
 
-const times = [["أي وقت","Any time"],["الصبح، 8 لـ 12","Morning, 8 to 12"],["الظهر، 12 لـ 4","Afternoon, 12 to 4"],["آخر النهار، 4 لـ 7","Early evening, 4 to 7"]];
+const times = [["أي وقت","Any time"],["الصبح، 8 لـ 12","Morning, 8 to 12"],["الظهر، 12 لـ 4","Afternoon, 12 to 4"],["آخر النهار، 4 لـ 6","Late afternoon, 4 to 6"]];
 times.forEach(x => $("#time").append(el("option", "", t(...x))));
 const now = new Date();
 $("#day").min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");

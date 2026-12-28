@@ -17,8 +17,8 @@ window.SITE = {
 
   areas: "الخارجة والداخلة وباريس",     // المناطق اللي بيخدمها (اختياري)
   areas_en: "Kharga, Dakhla and Baris",  // Areas served (optional)
-  hours: "",     // مواعيد العمل (اختياري)
-  hours_en: "",  // Working hours (optional)
+  hours: "كل يوم من 8 الصبح لـ 6 المغرب، والجمعة إجازة",     // مواعيد العمل (اختياري)
+  hours_en: "Every day 8 am to 6 pm, closed Friday",  // Working hours (optional)
 
   // صور شغل حقيقي فقط. حط الصور في مجلد photos واكتبها هنا:
   // { src: "photos/1.jpg", text: "عزل سطح", text_en: "Roof waterproofing" },
